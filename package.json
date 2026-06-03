@@ -1,0 +1,22 @@
+{
+  "name": "task3-responsive-validation-app",
+  "version": "1.0.0",
+  "description": "Cognifyz Level 2 Task 3 - Advanced Responsive Layout and Bootstrap Integration",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "express",
+    "ejs",
+    "bootstrap",
+    "validation",
+    "cognifyz"
+  ],
+  "author": "Internship Developer",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  }
+}

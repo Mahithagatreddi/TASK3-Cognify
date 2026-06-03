@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transient Database Ledger</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+        .dashboard-card {
+            border: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">🚀 Cognifyz Tech Academy</a>
+            <a class="btn btn-primary btn-sm px-3" href="/">+ Register New Entry</a>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="card dashboard-card p-4 bg-white rounded-4">
+            
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center border-bottom pb-3 mb-4 gap-2">
+                <div>
+                    <h2 class="fw-bold text-dark m-0">🗄️ Transient Memory Storage</h2>
+                    <p class="text-muted m-0 small">Auditing backend runtime storage array entries in real-time.</p>
+                </div>
+                <span class="badge bg-secondary p-2 fs-6">Active Records: <%= records.length %></span>
+            </div>
+
+            <% if (records.length === 0) { %>
+                <div class="text-center py-5">
+                    <h5 class="text-muted mb-3">No entry records detected in active server RAM memory.</h5>
+                    <a href="/" class="btn btn-outline-primary btn-md">Go Populate Matrix</a>
+                </div>
+            <% } else { %>
+                <div class="table-responsive rounded-3 border">
+                    <table class="table table-hover table-striped m-0 align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th class="px-3 py-3">UID Reference</th>
+                                <th class="px-3 py-3">Candidate Name</th>
+                                <th class="px-3 py-3">Email Domain</th>
+                                <th class="px-3 py-3">Contact Info</th>
+                                <th class="px-3 py-3">Specialization</th>
+                                <th class="px-3 py-3">Skill Tier</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% records.forEach((item) => { %>
+                                <tr>
+                                    <td class="px-3 py-3 font-monospace fw-bold text-primary"><%= item.id %></td>
+                                    <td class="px-3 py-3 fw-semibold"><%= item.fullName %></td>
+                                    <td class="px-3 py-3 text-secondary"><%= item.email %></td>
+                                    <td class="px-3 py-3 text-secondary"><%= item.phone %></td>
+                                    <td class="px-3 py-3 fw-medium text-info-emphasis"><%= item.course %></td>
+                                    <td class="px-3 py-3">
+                                        <% if (item.experience === 'Advanced') { %>
+                                            <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill fw-bold"><%= item.experience %></span>
+                                        <% } else if (item.experience === 'Intermediate') { %>
+                                            <span class="badge bg-warning-subtle text-warning-emphasis px-3 py-2 rounded-pill fw-bold"><%= item.experience %></span>
+                                        <% } else { %>
+                                            <span class="badge bg-danger-subtle text-danger px-3 py-2 rounded-pill fw-bold"><%= item.experience %></span>
+                                        <% } %>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } %>
+
+        </div>
+    </div>
+
+    <footer class="bg-white text-center py-4 border-top mt-auto">
+        <p class="text-muted mb-0 small">&copy; 2026 Cognifyz Technologies. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
